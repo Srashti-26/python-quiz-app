@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Result</title>
+
+    <!-- Inter + Noto Serif Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="page">
+
+    <section class="card result-card">
+
+        <!-- Badge -->
+        <div class="badge">
+            QUIZ COMPLETED
+        </div>
+
+
+        <!-- Selected Topic -->
+        <p class="selected-topic">
+            Topic:
+            <strong>{{ selected_topic }}</strong>
+        </p>
+
+
+        <!-- Result Message -->
+
+        {% if score == total and total > 0 %}
+
+            <h1>Perfect Score, {{ name }}! 🎉</h1>
+
+        {% elif percentage >= 70 %}
+
+            <h1>Great Job, {{ name }}! 🌟</h1>
+
+        {% elif percentage >= 40 %}
+
+            <h1>Good Try, {{ name }}! 👍</h1>
+
+        {% elif percentage > 0 %}
+
+            <h1>Keep Practicing, {{ name }}! 💪</h1>
+
+        {% else %}
+
+            <h1>Don't Give Up, {{ name }}! 🚀</h1>
+
+        {% endif %}
+
+
+        <!-- Score Circle -->
+
+        <div class="score-circle" style="--target-percent: {{ percentage }};">
+
+            <strong id="score-percent" data-target="{{ percentage }}">
+                0%
+            </strong>
+
+            <span>
+                Quiz Score
+            </span>
+
+        </div>
+
+
+        <!-- Score Text -->
+
+        <p class="result-text">
+
+            You answered
+            <strong>{{ score }}</strong>
+            out of
+            <strong>{{ total }}</strong>
+            questions correctly.
+
+        </p>
+
+
+        <!-- Buttons -->
+
+        <div class="result-actions">
+
+            <a class="primary button-link"
+               href="{{ url_for('leaderboard') }}">
+
+                🏆 Leaderboard
+
+            </a>
+
+
+            <a class="secondary button-link"
+               href="{{ url_for('restart') }}">
+
+                ↻ Try Again
+
+            </a>
+
+
+            <a class="secondary button-link"
+               href="{{ url_for('topics') }}">
+
+                ← Choose Another Topic
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Answer Review -->
+
+    <section class="card review">
+
+        <h2>Answer Review</h2>
+
+
+        {% for item in answers %}
+
+        <div class="review-row {{ 'correct' if item.is_correct else 'wrong' }}">
+
+            <div>
+
+                <strong>
+                    {{ loop.index }}. {{ item.question }}
+                </strong>
+
+                <small>
+                    Your answer:
+                    {{ item.selected or "Not answered" }}
+                </small>
+
+                {% if not item.is_correct %}
+                <small class="correct-answer">
+                    Correct answer:
+                    {{ item.correct }}
+                </small>
+                {% endif %}
+
+            </div>
+
+
+            <span>
+                {{ "✓" if item.is_correct else "✕" }}
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='ripple.js') }}" defer></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const el = document.getElementById('score-percent');
+        if (!el) return;
+
+        const target = parseInt(el.dataset.target, 10) || 0;
+        const duration = 1100;
+        const start = performance.now();
+
+        function tick(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const value = Math.round(progress * target);
+            el.textContent = value + '%';
+
+            if (progress < 1) {
+                requestAnimationFrame(tick);
+            }
+        }
+
+        requestAnimationFrame(tick);
+    });
+</script>
+
+{% if percentage >= 70 %}
+<script>
+    function launchConfetti(count) {
+        const colors = ['#ec4899', '#f472b6', '#f2b84b', '#8ea1ff', '#65d6a0'];
+        for (let i = 0; i < count; i++) {
+            const piece = document.createElement('div');
+            piece.className = 'confetti-piece';
+            piece.style.left = Math.random() * 100 + 'vw';
+            piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+            piece.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+            piece.style.animationDelay = (Math.random() * 0.4) + 's';
+            piece.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+            document.body.appendChild(piece);
+            setTimeout(() => piece.remove(), 5500);
+        }
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+        launchConfetti(60);
+    });
+</script>
+{% endif %}
+
+</body>
+
+</html>

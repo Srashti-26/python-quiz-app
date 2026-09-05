@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question {{ current }}</title>
+
+    <!-- Inter + Noto Serif Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="page center">
+    <section class="card quiz-card">
+        <div class="topline">
+            <span>Question {{ current }} of {{ total }}</span>
+            <span>{{ session.get('name', 'Anonymous') }}</span>
+        </div>
+
+        <div class="progress">
+            <div style="width: {{ (current / total) * 100 }}%"></div>
+        </div>
+
+        <div class="question-type">
+            {{ "MULTIPLE CHOICE" if question.type == "mcq" else "TRUE / FALSE" }}
+        </div>
+
+        <h1 class="question">{{ question.text }}</h1>
+
+        <form action="{{ url_for('answer') }}" method="POST">
+            {% if question.type == "mcq" %}
+                {% for key, value in question.options.items() %}
+                <label class="option">
+                    <input type="radio" name="answer" value="{{ key }}" required>
+                    <span class="letter">{{ key|upper }}</span>
+                    <span>{{ value }}</span>
+                </label>
+                {% endfor %}
+            {% else %}
+                <label class="option">
+                    <input type="radio" name="answer" value="true" required>
+                    <span class="letter">✓</span>
+                    <span>True</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="answer" value="false" required>
+                    <span class="letter">✕</span>
+                    <span>False</span>
+                </label>
+            {% endif %}
+
+            <button type="submit" class="primary full">Submit Answer →</button>
+        </form>
+    </section>
+</main>
+<script src="{{ url_for('static', filename='ripple.js') }}" defer></script>
+</body>
+</html>

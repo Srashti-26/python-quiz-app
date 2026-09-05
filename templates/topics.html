@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Choose Topic | Python Quiz</title>
+
+    <!-- Inter + Noto Serif Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<main class="page center">
+
+    <div class="wish-character">
+        <div class="robot-mascot">
+            <svg class="robot-svg" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="headGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#f9a8d4"/>
+                        <stop offset="100%" stop-color="#ec4899"/>
+                    </linearGradient>
+                    <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="100%" stop-color="#eef0fa"/>
+                    </linearGradient>
+                </defs>
+
+                <line x1="80" y1="30" x2="70" y2="10" stroke="#f472b6" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="70" cy="8" r="5" fill="#f472b6"/>
+                <line x1="120" y1="30" x2="130" y2="10" stroke="#f472b6" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="130" cy="8" r="5" fill="#f472b6"/>
+
+                <rect x="55" y="30" width="90" height="80" rx="30" fill="url(#headGrad)"/>
+                <rect x="68" y="52" width="64" height="38" rx="18" fill="#171b32"/>
+                <circle cx="88" cy="71" r="7" fill="#f472b6"/>
+                <circle cx="112" cy="71" r="7" fill="#f472b6"/>
+
+                <rect x="60" y="115" width="80" height="70" rx="24" fill="url(#bodyGrad)"/>
+
+                <rect x="35" y="125" width="28" height="16" rx="8" fill="url(#bodyGrad)"/>
+                <circle cx="30" cy="133" r="12" fill="url(#bodyGrad)"/>
+
+                <g class="wave-arm">
+                    <rect x="137" y="95" width="16" height="45" rx="8" fill="url(#bodyGrad)"/>
+                    <circle cx="145" cy="90" r="12" fill="url(#bodyGrad)"/>
+                </g>
+
+                <ellipse cx="80" cy="200" rx="18" ry="14" fill="url(#bodyGrad)"/>
+                <ellipse cx="120" cy="200" rx="18" ry="14" fill="url(#bodyGrad)"/>
+            </svg>
+        </div>
+
+        <div class="speech-bubble">
+            All the best! You've got this 
+        </div>
+    </div>
+
+    <section class="card topics-card">
+
+        <div class="badge">
+            STEP 01 • SELECT YOUR TOPIC
+        </div>
+
+        <h1 class="topics-heading">
+            Choose your
+            <span>challenge.</span>
+        </h1>
+
+        <p class="topics-text">
+            Select a Python topic and test your understanding.
+        </p>
+        <div class="fact-card">
+            <div class="fact-title">💡 PYTHON FACT</div>
+
+            <p>
+                {{ random_fact }}
+            </p>
+        </div>
+        
+
+        <!-- IMPORTANT: choose_topic is the correct function name -->
+        <form action="{{ url_for('choose_topic') }}"
+              method="POST"
+              class="topics-grid">
+
+            {% for topic in topics %}
+
+            <button
+                type="submit"
+                name="topic"
+                value="{{ topic }}"
+                class="topic-box">
+
+                {{ topic }}
+
+                <span>→</span>
+
+            </button>
+
+            {% endfor %}
+
+        </form>
+
+        <a href="{{ url_for('home') }}"
+           class="secondary-link">
+
+            ← Back to Home
+
+        </a>
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='ripple.js') }}" defer></script>
+
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Python Quiz</title>
+
+    <!-- Poppins Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="page center">
+
+    <section class="card hero">
+
+        <!-- Cartoon / Mascot -->
+        <div class="mascot">
+
+            <div class="mascot-face">
+
+                <div class="eyes">
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="mouth"></div>
+
+            </div>
+
+            <div class="mascot-code">
+                &lt;/&gt;
+            </div>
+
+        </div>
+
+        <div class="badge">
+            PYTHON • QUIZ APP
+        </div>
+
+        <h1>
+            Test Your Python
+            <span>Knowledge.</span>
+        </h1>
+
+        <p class="hero-text">
+            Challenge yourself with Python questions, test your knowledge,
+            and track your score on the leaderboard.
+        </p>
+
+        <form action="{{ url_for('start') }}"
+              method="POST"
+              class="start-form">
+
+            <label for="name">Enter your name</label>
+
+            <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Your name"
+                maxlength="30"
+            >
+
+            <button type="submit" class="primary">
+                Start Quiz →
+            </button>
+
+        </form>
+
+        <a class="secondary-link"
+           href="{{ url_for('leaderboard') }}">
+            🏆 View Leaderboard
+        </a>
+
+    </section>
+
+</main>
+
+</body>
+</html>

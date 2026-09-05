@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="page">
+    <section class="card">
+        <div class="badge">TOP SCORES</div>
+        <h1>🏆 Leaderboard</h1>
+
+        {% if rows %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Name</th>
+                        <th>Score</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for row in rows %}
+                    <tr>
+                        <td>#{{ loop.index }}</td>
+                        <td>{{ row.name }}</td>
+                        <td><strong>{{ row.score }}/{{ row.total }}</strong></td>
+                        <td>{{ row.date }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="empty">No scores yet. Be the first to take the quiz!</p>
+        {% endif %}
+
+        <div class="result-actions">
+            <a class="primary button-link" href="{{ url_for('home') }}">← Home</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>
