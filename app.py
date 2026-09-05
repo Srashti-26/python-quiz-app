@@ -1,8 +1,10 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 import random
 from datetime import datetime
-import os
+import sqlite3
 from questions import QUESTIONS
+
+DB_PATH = "leaderboard.db"
 
 PYTHON_FACTS = [
     "🐍 Python was named after the comedy show Monty Python, not the snake!",
@@ -70,32 +72,42 @@ def load_questions():
 
     return result
 
+def init_db():
+    conn = sqlite3.connect(DB_PATH)
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS leaderboard (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            score INTEGER NOT NULL,
+            total INTEGER NOT NULL,
+            date TEXT NOT NULL
+        )
+    """)
+    conn.commit()
+    conn.close()
+
 def save_score(name, score, total):
-    with open("leaderboard.txt", "a", encoding="utf-8") as f:
-        f.write(f"{name},{score},{total},{datetime.now():%Y-%m-%d %H:%M}\n")
+    conn = sqlite3.connect(DB_PATH)
+    conn.execute(
+        "INSERT INTO leaderboard (name, score, total, date) VALUES (?, ?, ?, ?)",
+        (name, score, total, datetime.now().strftime("%Y-%m-%d %H:%M"))
+    )
+    conn.commit()
+    conn.close()
 
 def get_leaderboard():
-    if not os.path.exists("leaderboard.txt"):
-        return []
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
 
-    rows = []
-    try:
-        with open("leaderboard.txt", encoding="utf-8") as f:
-            for line in f:
-                parts = line.strip().split(",")
-                if len(parts) == 4:
-                    name, score, total, date = parts
-                    rows.append({
-                        "name": name,
-                        "score": int(score),
-                        "total": int(total),
-                        "date": date
-                    })
-    except (ValueError, OSError):
-        return []
+    rows = conn.execute(
+        "SELECT name, score, total, date FROM leaderboard ORDER BY score DESC, id DESC LIMIT 5"
+    ).fetchall()
 
-    rows.sort(key=lambda r: r["score"], reverse=True)
-    return rows[:5]
+    conn.close()
+
+    return [dict(row) for row in rows]
+
+init_db()
 
 @app.route("/")
 def home():
