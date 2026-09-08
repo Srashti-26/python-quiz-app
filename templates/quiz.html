@@ -21,6 +21,10 @@
             <span>{{ session.get('name', 'Anonymous') }}</span>
         </div>
 
+        <div class="timer-badge" id="timer-badge">
+            <span id="timer-text">⏱ 18</span>
+        </div>
+
         <div class="progress">
             <div style="width: {{ (current / total) * 100 }}%"></div>
         </div>
@@ -31,7 +35,7 @@
 
         <h1 class="question">{{ question.text }}</h1>
 
-        <form action="{{ url_for('answer') }}" method="POST">
+        <form action="{{ url_for('answer') }}" method="POST" id="quiz-form">
             {% if question.type == "mcq" %}
                 {% for key, value in question.options.items() %}
                 <label class="option">
@@ -53,10 +57,36 @@
                 </label>
             {% endif %}
 
-            <button type="submit" class="primary full">Submit Answer →</button>
+            <button type="submit" class="primary full">Submit Answer <span class="arrow">→</span></button>
         </form>
     </section>
 </main>
 <script src="{{ url_for('static', filename='ripple.js') }}" defer></script>
+
+<script>
+    (function () {
+        let timeLeft = 18;
+        const timerText = document.getElementById('timer-text');
+        const timerBadge = document.getElementById('timer-badge');
+        const form = document.getElementById('quiz-form');
+
+        const interval = setInterval(function () {
+            timeLeft--;
+
+            if (timeLeft <= 5 && timeLeft > 0) {
+                timerBadge.classList.add('timer-low');
+            }
+
+            if (timeLeft <= 0) {
+                clearInterval(interval);
+                timerText.textContent = '⏱ 0';
+                form.submit();
+            } else {
+                timerText.textContent = '⏱ ' + timeLeft;
+            }
+        }, 1000);
+    })();
+</script>
+
 </body>
 </html>
